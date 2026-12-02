@@ -13,7 +13,8 @@ def test_index_page():
     assert "app: helloapp" in resp.text
     assert "background-color: gray" in resp.text  # default when BACKGROUND_COLOR is unset
 
-
+# need to run tests with the appropriate env from helm
+# running tests in CI currently != shelling into pod and running 'just test'
 def test_json():
     body = client.get("/json").json()
     assert body["app"] == "helloapp"
